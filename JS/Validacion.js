@@ -1,8 +1,6 @@
-// Conexion a elementos del formulario
 const formulario = document.getElementById('form1');
 const inputs = document.querySelectorAll('#form1 input, #form1 select');
 
-// Definición de expresiones regulares
 const expresionesRegulares = {
     nombre: /^[A-Za-zÀ-Ýá-ý\s]{2,25}$/,
     apellido: /^[A-Za-zÀ-Ýá-ý\s]{2,25}$/,
@@ -14,7 +12,6 @@ const expresionesRegulares = {
     codigoPostal: /^\d{4,5}$/
 };
 
-// Estatus de inputs
 const campos = {
     nombre: false,
     apellido: false,
@@ -33,7 +30,6 @@ const campos = {
     horaRegistro: false
 };
 
-// Función para asignar clases
 function AsignacionStylesInputs(estatusObtenido, idInput) {
     const input = document.getElementById(String(idInput));
     if (!input) return;
@@ -49,7 +45,6 @@ function AsignacionStylesInputs(estatusObtenido, idInput) {
     }
 }
 
-// Validar con expresiones regulares
 function UtilizacionExpReg(idInput, valor) {
     if (expresionesRegulares[idInput].test(valor)) {
         AsignacionStylesInputs("Limpiado", idInput);
@@ -61,7 +56,6 @@ function UtilizacionExpReg(idInput, valor) {
     }
 }
 
-// Validación personalizada
 function CasosSwitch(idInput, valor) {
     switch (idInput) {
         case "confirmar":
@@ -112,7 +106,6 @@ function CasosSwitch(idInput, valor) {
     }
 }
 
-// Validador principal
 const ValidacionFormulario = (evento) => {
     const idObtenido = evento.target.id;
     const valorObtenido = evento.target.value;
@@ -124,17 +117,14 @@ const ValidacionFormulario = (evento) => {
     }
 };
 
-// Eventos de validación
 inputs.forEach((input) => {
     input.addEventListener('keyup', ValidacionFormulario);
     input.addEventListener('blur', ValidacionFormulario);
 });
 
-// Submit final
 formulario.addEventListener('submit', (evento) => {
     evento.preventDefault();
 
-    // Validar género
     const generoSeleccionado = document.querySelector("input[name='genero']:checked");
     if (generoSeleccionado) {
         campos.genero = true;
@@ -142,11 +132,9 @@ formulario.addEventListener('submit', (evento) => {
         campos.genero = false;
     }
 
-    // Validar términos
     const terminos = document.getElementById("terminos");
     campos.terminos = terminos.checked;
 
-    // Comprobación general
     const valoresCampos = Object.values(campos);
     const valido = valoresCampos.every(campo => campo === true);
 
