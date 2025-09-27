@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulario 1 - Registro de Usuario</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="icon" href="data:,">
+  <style>
+    body { padding: 20px; }
+    .form-container { max-width: 800px; margin: auto; }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2 class="mb-4">Registro de Usuario</h2>
+    <form id="form1">
+      <!-- 1. Nombre: solo letras, mínimo 2 -->
+      <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input type="text" class="form-control" id="nombre" placeholder="Solo letras, mínimo 2">
+      </div>
+
+      <!-- 2. Apellido: solo letras -->
+      <div class="mb-3">
+        <label class="form-label">Apellido</label>
+        <input type="text" class="form-control" id="apellido" placeholder="Solo letras">
+      </div>
+
+      <!-- 3. Usuario: mínimo 5 caracteres -->
+      <div class="mb-3">
+        <label class="form-label">Usuario</label>
+        <input type="text" class="form-control" id="usuario" placeholder="Mínimo 5 caracteres">
+      </div>
+
+      <!-- 4. Email: formato válido -->
+      <div class="mb-3">
+        <label class="form-label">Correo Electrónico</label>
+        <input type="email" class="form-control" id="email" placeholder="ejemplo@dominio.com">
+      </div>
+
+      <!-- 5. Teléfono: solo números, 10 dígitos -->
+      <div class="mb-3">
+        <label class="form-label">Teléfono</label>
+        <input type="text" class="form-control" id="telefono" placeholder="10 dígitos numéricos">
+      </div>
+
+      <!-- 6. Contraseña: al menos 8 caracteres, mayúscula, minúscula y número -->
+      <div class="mb-3">
+        <label class="form-label">Contraseña</label>
+        <input type="password" class="form-control" id="password" placeholder="Al menos 8 caracteres">
+      </div>
+
+      <!-- 7. Confirmar contraseña: igual a contraseña -->
+      <div class="mb-3">
+        <label class="form-label">Confirmar Contraseña</label>
+        <input type="password" class="form-control" id="confirmar" placeholder="Debe coincidir con la anterior">
+      </div>
+
+      <!-- 8. Fecha de nacimiento: mayor de 18 años -->
+      <div class="mb-3">
+        <label class="form-label">Fecha de Nacimiento</label>
+        <input type="date" class="form-control" id="fechaNacimiento">
+      </div>
+
+      <!-- 9. Dirección: mínimo 10 caracteres -->
+      <div class="mb-3">
+        <label class="form-label">Dirección</label>
+        <input type="text" class="form-control" id="direccion" placeholder="Mínimo 10 caracteres">
+      </div>
+
+      <!-- 10. Código postal: 5 dígitos -->
+      <div class="mb-3">
+        <label class="form-label">Código Postal</label>
+        <input type="text" class="form-control" id="codigoPostal" placeholder="5 dígitos">
+      </div>
+
+      <!-- 11. País: obligatorio -->
+      <div class="mb-3">
+        <label class="form-label">País</label>
+        <select class="form-control" id="pais">
+          <option value="">Seleccione</option>
+          <option>México</option>
+          <option>Colombia</option>
+          <option>Argentina</option>
+          <option>España</option>
+        </select>
+      </div>
+
+      <!-- 12. Estado: obligatorio -->
+      <div class="mb-3">
+        <label class="form-label">Estado / Provincia</label>
+        <input type="text" class="form-control" id="estado" placeholder="Campo obligatorio">
+      </div>
+
+      <!-- 13. Género: obligatorio -->
+      <div class="mb-3">
+        <label class="form-label">Género</label><br>
+        <input type="radio" name="genero" value="M"> Masculino
+        <input type="radio" name="genero" value="F"> Femenino
+      </div>
+
+      <!-- 14. Aceptar términos -->
+      <div class="mb-3 form-check">
+        <input type="checkbox" class="form-check-input" id="terminos">
+        <label class="form-check-label">Acepto los términos y condiciones</label>
+      </div>
+
+      <!-- 15. Hora de registro: debe ser posterior a la hora actual -->
+      <div class="mb-3">
+        <label class="form-label">Hora de Registro</label>
+        <input type="time" class="form-control" id="horaRegistro">
+      </div>
+
+      <button type="submit" class="btn btn-primary">Registrar</button>
+    </form>
+  </div>
+  <script src="JS/Validacion.js"></script>
+</body>
+</html>
